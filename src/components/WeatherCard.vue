@@ -1,9 +1,10 @@
 <script setup>
 import BorderLine from './BorderLine.vue'
 import { computed } from 'vue'
+import WeatherForecastDay from './WeatherForecastDay.vue'
 
 const props = defineProps({
-  place: { Object, required: true },
+  place: { type: Object, required: true },
 })
 
 const weatherBg = computed(() => {
@@ -57,6 +58,10 @@ const weatherBg = computed(() => {
         <p class="text-2xl">{{ place.current.condition.text }}</p>
       </div>
       <BorderLine />
+      <!-- forecast -->
+      <div v-if="place?.forecast?.forecastday?.length">
+        <WeatherForecastDay :day="place.forecast.forecastday[0]" />
+      </div>
     </div>
   </div>
 </template>
